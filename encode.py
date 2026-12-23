@@ -41,6 +41,10 @@ def load(precision):
     assert all(len(v) == 1 for v in ids)
     weights = llm.lm_head.weight.detach()[[v[0] for v in ids]].float().cpu().clone()
     model = llm.model
+    if precision == "nf4":
+        # PEFT reads the flag from the module passed to get_peft_model.
+        # Transformers sets it on the outer causal LM, which we discard.
+        model.is_loaded_in_4bit = llm.is_loaded_in_4bit
     if precision == "int8":
         torch.ao.quantization.quantize_dynamic(
             model, {torch.nn.Linear}, dtype=torch.qint8, inplace=True
