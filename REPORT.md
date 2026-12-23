@@ -47,9 +47,23 @@ The packed state used 78% fewer bytes than merged FP32. Its forward pass unpacke
 
 Applying the same FP32 DPO heads to INT8 hidden states yielded 58.3% mean accuracy, down from 70.8% on FP32 states. Retraining the heads on INT8 states yielded 47.2%. Applying the original layer 16 probe after quantization gave a mean error AUROC of 0.425. Refitting it on quantized validation features gave 0.405. Both were below the native 0.681 in this sample. The difference between separate training runs should not be attributed entirely to quantization.
 
+## Colab attention LoRA
+
+One Colab run used Qwen2.5-0.5B-Instruct with rank 8, alpha 16 and query and value adapters across 24 layers. The native CUDA configuration uses FP16 with seed 7 and 48 training questions. The archive contains 96 finite, nonzero adapter tensors totaling 540,672 parameters. PyTorch reported 1,049.6 MiB of peak CUDA allocation. This excludes memory outside the PyTorch allocator.
+
+| Reference | Predicted A | Predicted B | Abstained |
+|---|---:|---:|---:|
+| A | 8 | 1 | 0 |
+| B | 0 | 7 | 0 |
+| Insufficient evidence | 1 | 5 | 2 |
+
+The matrix confirms 17/24 accuracy (70.8%) and 0.663 macro-F1. The run answered 22 questions, with 15 correct answers. It got 15/16 answerable cases right but abstained correctly on only 2/8 unanswerable cases. The saved metrics report a Brier score of 0.452 and five-bin ECE of 0.121.
+
+The FP32 zero-shot baseline scored 16/24 and the supervised FP32 output head scored 18/24. The one-question differences cannot isolate an effect of LoRA because training and precision differ. The archive lacks per-question predictions, so the comparison assumes the default split and cannot support paired significance tests. Only accuracy, macro-F1 and coverage statistics can be checked directly from the matrix. For the next experiment, use validation data to tune the abstention threshold and measure both false answers and unnecessary abstentions on fresh articles.
+
 ## What was actually run
 
-The training and inference study used PyTorch 2.8.0 CPU, Python 3.12, two CPU threads for Qwen and a separate single-thread scratch benchmark. The evaluated low-rank heads operated on the three label rows of Qwen. The separate CUDA PEFT training path was tested for gradient flow with a tiny randomly initialized Qwen model, but the full CUDA LoRA and NF4 runs are unmeasured. Browser dashboard checks covered both precisions at widths of 390 and 1,280 pixels. The terminal demo ran locally. Hosted Colab and the optional Gradio interface were not used for these measurements.
+The original CPU study used PyTorch 2.8.0 CPU, Python 3.12, two CPU threads for Qwen and a separate single-thread scratch benchmark. The evaluated low-rank heads operated on the three label rows of Qwen. The separate FP16 result above comes from the Colab export. NF4 remains unmeasured. Browser dashboard checks covered both precisions at widths of 390 and 1,280 pixels. The terminal demo ran locally. The optional Gradio interface was not benchmarked.
 
 ## Live inference
 
