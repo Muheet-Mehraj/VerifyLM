@@ -4,8 +4,8 @@ import copy
 
 import torch
 
-from model import Decoder
-from train import dataset, fit, logits
+from verifylm.scratch.model import Decoder
+from verifylm.scratch.train import dataset, fit, logits
 
 
 def main():

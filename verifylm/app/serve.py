@@ -9,8 +9,8 @@ from pathlib import Path
 import torch
 from torch.nn import functional as F
 
-from encode import features, load
-from evidence import UNKNOWN, prepare
+from verifylm.qwen.encode import features, load
+from verifylm.qwen.evidence import UNKNOWN, prepare
 
 
 class Assistant:

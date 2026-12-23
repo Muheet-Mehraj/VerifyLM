@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from evidence import prepare
+from verifylm.qwen.evidence import prepare
 
 
 def build(folder=Path("reports")):
@@ -17,7 +17,7 @@ def build(folder=Path("reports")):
         [r["id"] for r in rows] == [v["id"] for v in results[0]["predictions"]]
         for results in payload.values()
     )
-    source = Path("dashboard.template").read_text()
+    source = Path(__file__).with_name("dashboard.template").read_text()
     data = json.dumps([rows, payload]).replace("<", r"\u003c")
     (folder / "dashboard.html").write_text(source.replace("DATA_HERE", data))
 

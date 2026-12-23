@@ -2,8 +2,8 @@ import unittest
 
 import torch
 
-from model import Decoder, LoRA
-from train import dataset, logits
+from verifylm.scratch.model import Decoder, LoRA
+from verifylm.scratch.train import dataset, logits
 
 
 class Tests(unittest.TestCase):
@@ -50,7 +50,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(docs), 100)
 
     def test_shortcut_metrics(self):
-        from evaluate import metrics
+        from verifylm.scratch.evaluate import metrics
 
         matrix, acc, macro = metrics(torch.tensor([0, 0, 2]), torch.arange(3))
         self.assertEqual(matrix.tolist(), [[1, 0, 0], [1, 0, 0], [0, 0, 1]])

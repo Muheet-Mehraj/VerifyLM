@@ -10,7 +10,7 @@ from pathlib import Path
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from evidence import prepare, prompt
+from verifylm.qwen.evidence import prepare, prompt
 
 MODEL = "Qwen/Qwen2.5-0.5B-Instruct"
 REV = "7ae557604adf67be50417f59c2c2f167def9a775"

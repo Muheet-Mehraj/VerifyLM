@@ -6,7 +6,7 @@
 
 We tested whether a hidden-state probe can decide when a small language model should spend a second inference call. Qwen2.5-0.5B-Instruct chose A, B or insufficient evidence on a custom split of SQuAD 2.0. Each candidate is a passage span. The second view changes the instruction and swaps A and B. A separate trained head chooses the replacement answer. Both share the same frozen backbone.
 
-There were 48 training questions and 24 each for validation and testing. Test questions came from 10 held-out articles. The same split was used for three head initialization seeds. Results reflect 24 distinct test cases. See [experimental details](METHODS.md).
+There were 48 training questions and 24 each for validation and testing. Test questions came from 10 held-out articles. The same split was used for three head initialization seeds. Results reflect 24 distinct test cases. See [experimental details](docs/METHODS.md).
 
 ## Accuracy and cost
 

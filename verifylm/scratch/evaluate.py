@@ -2,8 +2,8 @@
 
 import torch
 
-from model import Decoder
-from train import dataset, logits
+from verifylm.scratch.model import Decoder
+from verifylm.scratch.train import dataset, logits
 
 
 def metrics(pred, labels):

@@ -7,7 +7,7 @@ import random
 import torch
 from torch.nn.functional import cross_entropy
 
-from model import Decoder
+from verifylm.scratch.model import Decoder
 
 
 # IDs 0..7 are entities, 8..15 values, 16 is CLAIM, 17 is VERDICT.

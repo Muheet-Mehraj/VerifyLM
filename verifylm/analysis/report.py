@@ -7,7 +7,7 @@ import statistics
 from collections import defaultdict
 from pathlib import Path
 
-from evidence import prepare
+from verifylm.qwen.evidence import prepare
 
 
 def interval(rows, results):

@@ -6,7 +6,7 @@ import json
 import torch
 from torch.nn import functional as F
 
-from study import experiment, probe, rank_metrics, summarize
+from verifylm.qwen.study import experiment, probe, rank_metrics, summarize
 
 
 def compare(src, dst):

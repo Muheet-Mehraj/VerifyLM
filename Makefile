@@ -7,22 +7,32 @@ test:
 	$(PYTHON) -m unittest -v
 
 scratch:
-	$(PYTHON) train.py --seed 42 --steps 600
-	$(PYTHON) evaluate.py
-	$(PYTHON) paired.py
-	$(PYTHON) binding.py
-	$(PYTHON) compression.py
+	$(PYTHON) -m verifylm.scratch.train --seed 42 --steps 600
+	$(PYTHON) -m verifylm.scratch.evaluate
+	$(PYTHON) -m verifylm.scratch.paired
+	$(PYTHON) -m verifylm.scratch.binding
+	$(PYTHON) -m verifylm.scratch.compression
 
 pilot:
-	$(PYTHON) encode.py --n $(N) --precision $(PRECISION)
-	$(PYTHON) study.py --n $(N) --precision $(PRECISION)
-	$(PYTHON) report.py runs/report-$(PRECISION)-$(N).json
+	$(PYTHON) -m verifylm.qwen.encode --n $(N) --precision $(PRECISION)
+	$(PYTHON) -m verifylm.qwen.study --n $(N) --precision $(PRECISION)
+	$(PYTHON) -m verifylm.analysis.report runs/report-$(PRECISION)-$(N).json
 
 demo:
-	$(PYTHON) demo.py --key $(PRECISION)-$(N)
+	$(PYTHON) -m verifylm.app.demo --key $(PRECISION)-$(N)
 
 bench:
-	$(PYTHON) serve.py --key $(PRECISION)-$(N) --benchmark $(N)
+	$(PYTHON) -m verifylm.app.serve --key $(PRECISION)-$(N) --benchmark $(N)
 
 attention:
-	$(PYTHON) attention_fit.py --precision nf4 --n $(N)
+	$(PYTHON) -m verifylm.qwen.attention_fit --precision nf4 --n $(N)
+
+.PHONY: dashboard verify web
+dashboard:
+	$(PYTHON) -m verifylm.analysis.dashboard
+
+verify:
+	$(PYTHON) -m verifylm.analysis.verify_reports
+
+web:
+	$(PYTHON) -m verifylm.app.serve --key $(PRECISION)-$(N)

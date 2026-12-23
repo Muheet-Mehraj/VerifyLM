@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from evidence import prepare
+from verifylm.qwen.evidence import prepare
 
 
 def check(folder):

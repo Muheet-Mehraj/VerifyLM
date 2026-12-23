@@ -3,7 +3,7 @@
 import argparse
 import json
 
-from serve import Assistant
+from verifylm.app.serve import Assistant
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

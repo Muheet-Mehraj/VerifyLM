@@ -24,7 +24,7 @@ The backbone is [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B
 
 Select the three next-token weight rows for A, B and C. Train an additive rank-2 update to this 3 × 896 matrix with scale 1. This is head adaptation. Attention remains frozen. Rank two can express both independent logit contrasts. It need not be more efficient than directly training three rows. Seed 7, 19 and 42 runs reuse the same cached prompts. The second view uses a separate supervised head with swapped labels. Export seed 7 as merged head deltas plus the probe and threshold. The model weights download separately.
 
-For GPU attention adaptation, attention_fit.py trains PEFT adapters directly on the backbone using two examples per microbatch and up to eight per optimizer step. The optional MLP targets add gate, up and down projections. Epoch checkpoints include optimizer and scaler state. This separate ablation uses the original three output rows. It does not replace the deployed heads.
+For GPU attention adaptation, verifylm/qwen/attention_fit.py trains PEFT adapters directly on the backbone using two examples per microbatch and up to eight per optimizer step. The optional MLP targets add gate, up and down projections. Epoch checkpoints include optimizer and scaler state. This separate ablation uses the original three output rows. It does not replace the deployed heads.
 
 ## 4 · Preference learning
 
@@ -50,12 +50,12 @@ This is a small mechanism study. It provides no assurance for medical, financial
 
 ## 7 · Post-hoc threshold check
 
-The primary policy estimates its threshold from the same validation rows that fit the probe. This can make scores on those rows more extreme than scores on unseen inputs. After seeing low routing frequency in the INT8 run, we ran a sensitivity check. Each validation article is held out in turn, a probe is fitted to the remaining articles, and the median of the held-out scores supplies a new threshold for the original probe. This additional test is exploratory. It does not overwrite the deployed policy or replace the primary result. Run sensitivity.py on either cache to inspect corrections and regressions.
+The primary policy estimates its threshold from the same validation rows that fit the probe. This can make scores on those rows more extreme than scores on unseen inputs. After seeing low routing frequency in the INT8 run, we ran a sensitivity check. Each validation article is held out in turn, a probe is fitted to the remaining articles, and the median of the held-out scores supplies a new threshold for the original probe. This additional test is exploratory. It does not overwrite the deployed policy or replace the primary result. Run `python -m verifylm.analysis.sensitivity` on either cache to inspect corrections and regressions.
 
 ## 8 · Reproducibility
 
 All study commands run from the repository root. The experiment files in reports/ are frozen snapshots. Fresh runs write caches, heads and reports under runs/. A matching locally trained head takes precedence in the demo. To use the published head after experimenting, launch the demo from a clean checkout. Local offline model directories can be selected with VERIFYLM_MODEL, which should point to the pinned Qwen snapshot. Change run directories if substituting different weights.
 
-The original VerifyLM.ipynb is the self-contained first experiment. Its embedded code predates the KV cache. The repository scripts are the current implementation. Qwen.ipynb uses those scripts and includes switches for the reruns. The hosted notebooks and CUDA path require a separate runtime. The published pilot ran in a CPU shell.
+The original notebooks/VerifyLM.ipynb is the self-contained first experiment. Its embedded code predates the KV cache. The repository scripts are the current implementation. notebooks/Qwen.ipynb uses those scripts and includes switches for the reruns. The hosted notebooks and CUDA path require a separate runtime. The published pilot ran in a CPU shell.
 
 The live benchmark JSON also contains selected SQuAD spans. Those spans retain the data attribution and CC BY-SA 4.0 terms above. The saved policies contain only trained output-row deltas and probe parameters. No original Qwen checkpoint is distributed.

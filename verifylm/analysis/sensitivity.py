@@ -6,8 +6,8 @@ import json
 import torch
 from torch.nn.functional import normalize
 
-from evidence import prepare
-from study import experiment, probe, summarize
+from verifylm.qwen.evidence import prepare
+from verifylm.qwen.study import experiment, probe, summarize
 
 
 def crossfit(h, err, groups):

@@ -8,8 +8,8 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from evaluate import metrics
-from model import LoRA
+from verifylm.scratch.evaluate import metrics
+from verifylm.scratch.model import LoRA
 
 
 def dpo(policy, ref, y, bad, beta=0.2):

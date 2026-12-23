@@ -9,9 +9,9 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from model import Decoder
-from study import summarize
-from train import dataset, logits
+from verifylm.qwen.study import summarize
+from verifylm.scratch.model import Decoder
+from verifylm.scratch.train import dataset, logits
 
 
 class Packed4(nn.Module):

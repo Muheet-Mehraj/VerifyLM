@@ -14,9 +14,9 @@ from peft import (
 )
 from torch.nn import functional as F
 
-from encode import load
-from evidence import prepare, prompt
-from study import summarize
+from verifylm.qwen.encode import load
+from verifylm.qwen.evidence import prepare, prompt
+from verifylm.qwen.study import summarize
 
 
 def attach(net, rank, targets):

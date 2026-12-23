@@ -4,9 +4,9 @@ from pathlib import Path
 import torch
 from torch import nn
 
-from evidence import prepare, prompt
-from model import Decoder, LoRA
-from study import dpo, experiment, rank_metrics
+from verifylm.qwen.evidence import prepare, prompt
+from verifylm.qwen.study import dpo, experiment, rank_metrics
+from verifylm.scratch.model import Decoder, LoRA
 
 
 class StudyTests(unittest.TestCase):
@@ -86,7 +86,7 @@ class StudyTests(unittest.TestCase):
         try:
             from transformers import Qwen2Config, Qwen2Model
 
-            from attention_fit import attach, score
+            from verifylm.qwen.attention_fit import attach, score
         except ModuleNotFoundError as e:
             if e.name in {"transformers", "peft"}:
                 self.skipTest("Install research dependencies")
@@ -112,7 +112,7 @@ class StudyTests(unittest.TestCase):
         )
 
     def test_packed_weights(self):
-        from compression import Packed4
+        from verifylm.scratch.compression import Packed4
 
         layer = nn.Linear(16, 8, bias=False)
         packed = Packed4(layer)
@@ -129,7 +129,7 @@ class StudyTests(unittest.TestCase):
         from unittest.mock import patch
 
         try:
-            from serve import Assistant
+            from verifylm.app.serve import Assistant
         except ModuleNotFoundError as e:
             if e.name == "transformers":
                 self.skipTest("Install research dependencies")
@@ -141,7 +141,9 @@ class StudyTests(unittest.TestCase):
             w=torch.ones(4), b=0.0, threshold=0.0, heads=torch.zeros(5, 3, 4)
         )
         app.policy["heads"][:, 0] = 1.0
-        with patch("serve.features", return_value=torch.ones(1, 3, 4)) as f:
+        with patch(
+            "verifylm.app.serve.features", return_value=torch.ones(1, 3, 4)
+        ) as f:
             self.assertEqual(
                 app.answer("X", "Y", "red", "blue", "never")["answer"], "red"
             )
@@ -150,7 +152,7 @@ class StudyTests(unittest.TestCase):
             self.assertEqual(f.call_count, 3)
 
     def test_precision_identity(self):
-        from transfer import compare
+        from verifylm.analysis.transfer import compare
 
         d = dict(
             n=8,
@@ -166,7 +168,7 @@ class StudyTests(unittest.TestCase):
             self.assertEqual(row["frozen_probe"], row["refit_probe"])
 
     def test_crossfit(self):
-        from sensitivity import crossfit
+        from verifylm.analysis.sensitivity import crossfit
 
         x = torch.eye(4)
         err = torch.tensor([0.0, 0.0, 1.0, 1.0])

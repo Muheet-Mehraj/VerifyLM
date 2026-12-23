@@ -5,7 +5,7 @@ import math
 import torch
 from torch import nn
 
-from train import dataset
+from verifylm.scratch.train import dataset
 
 
 class Memory(nn.Module):
