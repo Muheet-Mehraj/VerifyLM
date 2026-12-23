@@ -1,0 +1,7 @@
+Entity presence | accuracy 0.6667 | macro-F1 0.5556
+[[250, 0, 0], [250, 0, 0], [0, 0, 250]]
+Base | accuracy 0.3333 | macro-F1 0.1667
+[[0, 0, 250], [0, 0, 250], [0, 0, 250]]
+LoRA | accuracy 0.6667 | macro-F1 0.5732
+[[242, 8, 0], [242, 8, 0], [0, 0, 250]]
+Both supported and contradicted correct: 0/250
