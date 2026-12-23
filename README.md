@@ -50,7 +50,7 @@ For full test coverage after downloading the corpus, rerun `make test`. Optional
 
 ## Free GPU extension
 
-In a CUDA runtime use the installed GPU PyTorch build, install research.txt and bitsandbytes 0.46.1, then run `make attention`. In Qwen.ipynb, ATTENTION uses FP16 LoRA on CUDA by default. Set ATTENTION_PRECISION to 'nf4' before setup for QLoRA. CPU runtimes skip attention training and run the published demo. This separate experiment tunes rank-8 attention adapters with NF4 weights. Use `python attention_fit.py --precision native --rank 4 --targets qv` for the FP16 alternative. The all target adds MLP projections. Checkpoints resume at epoch boundaries. Start with one epoch and inspect memory before scaling.
+In a CUDA runtime use the installed GPU PyTorch build, install research.txt and bitsandbytes 0.46.1, then run `make attention`. In Qwen.ipynb, ATTENTION uses FP16 LoRA on CUDA by default. Set ATTENTION_PRECISION to 'nf4' before setup for QLoRA. GPU training stops immediately on CPU. Set ATTENTION=False for a CPU demo. Step 3 validates metrics and weights before downloading VerifyLM-attention.zip. This separate experiment tunes rank-8 attention adapters with NF4 weights. Use `python attention_fit.py --precision native --rank 4 --targets qv` for the FP16 alternative. The all target adds MLP projections. Checkpoints resume at epoch boundaries. Start with one epoch and inspect memory before scaling.
 
 The reported CPU experiments adapt the three-token output head. CUDA attention training and NF4 inference are supplied as unmeasured extensions. The pilot uses constrained choices and constructed preferences. It does not measure open-ended generation quality or establish that a model is safe to rely on.
 
