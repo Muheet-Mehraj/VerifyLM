@@ -1,0 +1,346 @@
+{
+  "examples": 24,
+  "adaptive_calls": 0,
+  "p50_ms": 622.0999755859375,
+  "p95_ms": 890.4400024414062,
+  "peak_process_mib": 3236.6171875,
+  "peak_cuda_mib": null,
+  "rows": [
+    {
+      "answer": "\"cellular\" and \"humoral\" theories of immunity",
+      "choice": "B",
+      "second_pass": false,
+      "risk_score": 0.7204,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "\"cellular\" and \"humoral\" theories of immunity",
+        "sft": "\"cellular\" and \"humoral\" theories of immunity",
+        "extra_sft": "\"cellular\" and \"humoral\" theories of immunity",
+        "dpo": "\"cellular\" and \"humoral\" theories of immunity"
+      },
+      "milliseconds": 803.4
+    },
+    {
+      "answer": "the world's economy",
+      "choice": "A",
+      "second_pass": false,
+      "risk_score": 0.711,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "the world's economy",
+        "sft": "the world's economy",
+        "extra_sft": "the world's economy",
+        "dpo": "the world's economy"
+      },
+      "milliseconds": 896.8
+    },
+    {
+      "answer": "MHC class I molecules",
+      "choice": "B",
+      "second_pass": false,
+      "risk_score": 0.7813,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "MHC class I molecules",
+        "sft": "MHC class I molecules",
+        "extra_sft": "MHC class I molecules",
+        "dpo": "MHC class I molecules"
+      },
+      "milliseconds": 535.5
+    },
+    {
+      "answer": "a co-chair of TAR WGI",
+      "choice": "A",
+      "second_pass": false,
+      "risk_score": 0.8278,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "a co-chair of TAR WGI",
+        "sft": "Insufficient evidence",
+        "extra_sft": "Insufficient evidence",
+        "dpo": "a co-chair of TAR WGI"
+      },
+      "milliseconds": 677.8
+    },
+    {
+      "answer": "immunosuppressive",
+      "choice": "B",
+      "second_pass": false,
+      "risk_score": 0.5056,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "immunosuppressive",
+        "sft": "immunosuppressive",
+        "extra_sft": "immunosuppressive",
+        "dpo": "immunosuppressive"
+      },
+      "milliseconds": 603.4
+    },
+    {
+      "answer": "19",
+      "choice": "A",
+      "second_pass": false,
+      "risk_score": 0.834,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "19",
+        "sft": "19",
+        "extra_sft": "19",
+        "dpo": "19"
+      },
+      "milliseconds": 739.4
+    },
+    {
+      "answer": "high",
+      "choice": "B",
+      "second_pass": false,
+      "risk_score": 0.7845,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "University of Washington",
+        "sft": "high",
+        "extra_sft": "high",
+        "dpo": "high"
+      },
+      "milliseconds": 655.2
+    },
+    {
+      "answer": "around 1700",
+      "choice": "A",
+      "second_pass": false,
+      "risk_score": 0.9255,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "around 1700",
+        "sft": "middle of the 20th century",
+        "extra_sft": "middle of the 20th century",
+        "dpo": "around 1700"
+      },
+      "milliseconds": 622.1
+    },
+    {
+      "answer": "Insufficient evidence",
+      "choice": "C",
+      "second_pass": false,
+      "risk_score": 0.847,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "neuronal dendrites",
+        "sft": "Insufficient evidence",
+        "extra_sft": "Insufficient evidence",
+        "dpo": "Insufficient evidence"
+      },
+      "milliseconds": 809.0
+    },
+    {
+      "answer": "the convecting mantle",
+      "choice": "A",
+      "second_pass": false,
+      "risk_score": 0.4981,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "the convecting mantle",
+        "sft": "the convecting mantle",
+        "extra_sft": "the convecting mantle",
+        "dpo": "the convecting mantle"
+      },
+      "milliseconds": 1062.4
+    },
+    {
+      "answer": "spring reaction force",
+      "choice": "A",
+      "second_pass": false,
+      "risk_score": 0.8055,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "spring reaction force",
+        "sft": "spring reaction force",
+        "extra_sft": "spring reaction force",
+        "dpo": "spring reaction force"
+      },
+      "milliseconds": 854.4
+    },
+    {
+      "answer": "specialised education and training",
+      "choice": "A",
+      "second_pass": false,
+      "risk_score": 0.7211,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "specialised education and training",
+        "sft": "Insufficient evidence",
+        "extra_sft": "specialised education and training",
+        "dpo": "specialised education and training"
+      },
+      "milliseconds": 664.3
+    },
+    {
+      "answer": "lipophilic alkaloid toxins",
+      "choice": "B",
+      "second_pass": false,
+      "risk_score": 0.6606,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "lipophilic alkaloid toxins",
+        "sft": "lipophilic alkaloid toxins",
+        "extra_sft": "lipophilic alkaloid toxins",
+        "dpo": "lipophilic alkaloid toxins"
+      },
+      "milliseconds": 659.0
+    },
+    {
+      "answer": "kinetic friction force",
+      "choice": "A",
+      "second_pass": false,
+      "risk_score": 0.7657,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "kinetic friction force",
+        "sft": "kinetic friction force",
+        "extra_sft": "kinetic friction force",
+        "dpo": "kinetic friction force"
+      },
+      "milliseconds": 491.8
+    },
+    {
+      "answer": "patients' prescriptions and patient safety issues",
+      "choice": "A",
+      "second_pass": false,
+      "risk_score": 0.807,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "patients' prescriptions and patient safety issues",
+        "sft": "pharmacy legislation",
+        "extra_sft": "pharmacy legislation",
+        "dpo": "patients' prescriptions and patient safety issues"
+      },
+      "milliseconds": 490.8
+    },
+    {
+      "answer": "static friction",
+      "choice": "A",
+      "second_pass": false,
+      "risk_score": 0.512,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "Insufficient evidence",
+        "sft": "Insufficient evidence",
+        "extra_sft": "Insufficient evidence",
+        "dpo": "static friction"
+      },
+      "milliseconds": 568.2
+    },
+    {
+      "answer": "Insufficient evidence",
+      "choice": "C",
+      "second_pass": false,
+      "risk_score": 0.7496,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "Insufficient evidence",
+        "sft": "Insufficient evidence",
+        "extra_sft": "Insufficient evidence",
+        "dpo": "Insufficient evidence"
+      },
+      "milliseconds": 595.9
+    },
+    {
+      "answer": "The principle of cross-cutting relationships",
+      "choice": "A",
+      "second_pass": false,
+      "risk_score": 0.7409,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "The principle of cross-cutting relationships",
+        "sft": "younger than the fault",
+        "extra_sft": "younger than the fault",
+        "dpo": "The principle of cross-cutting relationships"
+      },
+      "milliseconds": 555.1
+    },
+    {
+      "answer": "defiant speech",
+      "choice": "B",
+      "second_pass": false,
+      "risk_score": 0.9101,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "defiant speech",
+        "sft": "defiant speech",
+        "extra_sft": "defiant speech",
+        "dpo": "defiant speech"
+      },
+      "milliseconds": 662.7
+    },
+    {
+      "answer": "would do more harm than good",
+      "choice": "A",
+      "second_pass": false,
+      "risk_score": 0.6504,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "would do more harm than good",
+        "sft": "would do more harm than good",
+        "extra_sft": "would do more harm than good",
+        "dpo": "would do more harm than good"
+      },
+      "milliseconds": 781.5
+    },
+    {
+      "answer": "economic instability",
+      "choice": "A",
+      "second_pass": false,
+      "risk_score": 0.7759,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "economic instability",
+        "sft": "Insufficient evidence",
+        "extra_sft": "Insufficient evidence",
+        "dpo": "economic instability"
+      },
+      "milliseconds": 552.0
+    },
+    {
+      "answer": "only pharmacists",
+      "choice": "A",
+      "second_pass": false,
+      "risk_score": 0.3981,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "only pharmacists",
+        "sft": "Insufficient evidence",
+        "extra_sft": "Insufficient evidence",
+        "dpo": "only pharmacists"
+      },
+      "milliseconds": 592.2
+    },
+    {
+      "answer": "deadly explosives",
+      "choice": "A",
+      "second_pass": false,
+      "risk_score": 0.8675,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "deadly explosives",
+        "sft": "deadly explosives",
+        "extra_sft": "deadly explosives",
+        "dpo": "deadly explosives"
+      },
+      "milliseconds": 608.7
+    },
+    {
+      "answer": "In some rural areas in the United Kingdom",
+      "choice": "A",
+      "second_pass": false,
+      "risk_score": 0.8928,
+      "threshold": 0.9299,
+      "first_pass": {
+        "base": "In some rural areas in the United Kingdom",
+        "sft": "Insufficient evidence",
+        "extra_sft": "Insufficient evidence",
+        "dpo": "In some rural areas in the United Kingdom"
+      },
+      "milliseconds": 569.7
+    }
+  ]
+}

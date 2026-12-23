@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VerifyLM · Decision review</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 5%;max-width:1180px;background:#f5f6f2;color:#152d36;font:16px/1.5 system-ui,sans-serif}header,nav,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #b8c9c9;padding-bottom:18px}b{color:#066961}h1{font-size:clamp(30px,5vw,52px);letter-spacing:-.045em;line-height:1.08;margin-bottom:12px}h2{font-size:20px;margin:0 0 16px}small,footer{color:#49616b;font-size:14px}select{padding:8px;background:white;border:1px solid #afc1bf;border-radius:6px;font:inherit}main{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;margin:26px 0}section{background:white;border:1px solid #d9e3df;border-radius:13px;padding:22px;min-width:0}button{font:inherit;cursor:pointer}.bar{display:grid;grid-template-columns:100px 1fr 54px;gap:9px;margin:10px 0;align-items:center;font-size:14px}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}.track{background:#e7efed;border-radius:3px}.fill{height:12px;background:#117970;border-radius:3px}.cells{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 0}.cells button{border:0;border-radius:5px;height:36px;background:#e7efed;color:#173841}.cells .fix{background:#096b5f;color:white}.cells .harm{background:#a54423;color:white}.cells button[aria-pressed=true]{outline:3px solid #1f394a;outline-offset:1px}#detail{border-top:1px solid #ddd;padding-top:16px}summary{cursor:pointer;color:#07685c}a{color:#095f65}.note{font-size:14px;padding:12px 16px;background:#eff5f3}footer{padding-bottom:24px}@media(max-width:780px){main{grid-template-columns:1fr}body{padding:22px 4%}}
+</style>
+<header><strong>VerifyLM　/　Experiment 02</strong><nav><label>Precision <select id="precision"></select></label><label>Seed <select id="seed"><option>7</option><option>19</option><option>42</option></select></label></nav></header>
+<h1>When does a second answer help?</h1>
+<div>Qwen2.5-0.5B-Instruct · 24 held-out questions · 10 articles · CPU</div>
+<main>
+<section><h2>Accuracy by policy</h2><div id="bars"></div>
+<p class="note" id="calls"></p><small>Each bar spans 0–100%. Entropy through random route 12 questions to a second pass. Online uses the validation threshold. Always uses every second answer.</small></section>
+<section><h2>Review each second opinion</h2>
+<label>Compare DPO with <select id="which"><option value="second">Always verify</option><option value="final">Online routing</option></select></label>
+<div class="cells" id="cells"></div><p id="counts"></p>
+<div id="detail" aria-live="polite"></div></section>
+</main>
+<footer>Questions and adapted options from <a href="https://rajpurkar.github.io/SQuAD-explorer/">SQuAD 2.0</a>, Rajpurkar et al., 2018. Text and adapted data licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Custom split. The model chooses A, B or insufficient evidence.</footer>
+<script>
+const [rows,data]=DATA_HERE;
+const el=id=>document.getElementById(id);
+const names=['Zero-shot','SFT','Extra SFT','DPO','Always','Entropy','Confidence','Layer 8','Layer 16','Layer 24','Random','Online'];
+let active=0;
+for(const k of Object.keys(data))el('precision').add(new Option(k==='native'?'FP32':k.toUpperCase(),k));
+function add(parent,tag,text,cls=''){
+ const item=document.createElement(tag);item.textContent=text;item.className=cls;parent.append(item);return item;
+}
+function draw(){
+ const r=data[el('precision').value].find(r=>r.seed==el('seed').value), mode=el('which').value;
+ const bars=el('bars'),cells=el('cells'),detail=el('detail');
+ for(const node of [bars,cells,detail])node.replaceChildren();
+ Object.values(r.metrics).forEach((m,i)=>{
+ const bar=add(bars,'div','','bar');add(bar,'span',names[i]);
+ const line=add(add(bar,'div','','track'),'div','','fill');line.style.width=(m.acc*100)+'%';
+ add(bar,'span',(m.acc*100).toFixed(1)+'%');
+ });
+ el('calls').textContent='Online used '+r.online_calls+' extra calls. Always used 24.';
+ let fixed=0,broken=0;
+ r.predictions.forEach((p,i)=>{
+ const old=p.initial===p.truth,now=p[mode]===p.truth;
+ let cls=old===now?'':now?'fix':'harm';
+ fixed+=Number(cls==='fix');broken+=Number(cls==='harm');
+ const btn=add(cells,'button',String(i+1)+(cls==='fix'?' +':cls==='harm'?' −':''),cls);
+ btn.setAttribute('aria-pressed',i===active);btn.onclick=()=>{active=i;draw();cells.children[i].focus()};
+ });
+ el('counts').textContent=fixed+' corrected (+) · '+broken+' made wrong (−) · '+(24-fixed-broken)+' unchanged in correctness';
+ const row=rows[active],p=r.predictions[active],choices=[...row.options,'Insufficient evidence'];
+ add(detail,'small',row.article.replaceAll('_',' ')+' · '+(p.routed?'Online checked':'Online skipped'));
+ add(detail,'h3',row.question);
+ for(const [label,index] of [['First',p.initial],['Compared',p[mode]],['Reference',p.truth]]){
+ const line=add(detail,'p','');add(line,'b',label+'  ');add(line,'span',choices[index]);
+ }
+ const d=add(detail,'details','');add(d,'summary','Read evidence and options');add(d,'p',row.context);
+ choices.forEach((choice,i)=>add(d,'p','ABC'[i]+'. '+choice));
+}
+for(const id of ['precision','seed','which'])el(id).onchange=draw;
+draw();
+</script></html>

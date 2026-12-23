@@ -1,0 +1,6 @@
+7 validation accuracy 1.0 paired 250 of 250
+7 fresh accuracy 1.0 paired 1000 of 1000
+19 validation accuracy 1.0 paired 250 of 250
+19 fresh accuracy 1.0 paired 1000 of 1000
+42 validation accuracy 1.0 paired 250 of 250
+42 fresh accuracy 1.0 paired 1000 of 1000

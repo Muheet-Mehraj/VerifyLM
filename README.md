@@ -1,34 +1,59 @@
 # VerifyLM
 
-Can a tiny decoder distinguish a false claim from a true one when both use words found in the evidence?
+**Can a small language model tell when a second opinion is worth the cost?** This project builds a transformer and LoRA from scratch, then tests adaptive inference with Qwen2.5-0.5B-Instruct on a small, article-disjoint QA benchmark.
 
-## Run on CPU
+[Run the Qwen demo in Colab](https://colab.research.google.com/github/Muheet-Mehraj/VerifyLM/blob/main/Qwen.ipynb) · [Start with the scratch model](https://colab.research.google.com/github/Muheet-Mehraj/VerifyLM/blob/main/VerifyLM.ipynb) · [Technical report](REPORT.md) · [Methods](METHODS.md)
 
-Upload VerifyLM.ipynb to Colab and run all cells in a fresh CPU runtime. Alternatively, use Python 3.12 in a virtual environment.
+## What the pilot found
+
+On 24 held-out questions, **FP32 supervised fine-tuning got 18 right with one call per question**. Both adaptive and universal verification matched that score at higher cost.
+
+INT8 zero-shot Qwen answered 12 correctly. Always replacing the DPO answer with a second judgment reduced mean accuracy from 47.2% to 31.9%. The online policy made one extra call per seed without changing correctness. This pilot gives little reason to spend the extra compute on this verifier.
+
+[Download the interactive report](https://raw.githubusercontent.com/Muheet-Mehraj/VerifyLM/main/reports/dashboard.html) and open the saved HTML in a browser. Select a precision and seed, then click any numbered example to see both choices and the source passage.
+
+## Run without a GPU
+
+Use the Qwen notebook with its default switches to try the saved policy. For local use, run these commands from a fresh checkout on Linux with Python 3.12. The first demo downloads approximately 1 GB of model weights. No paid API is used.
 
 ```bash
+python -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt --index-url https://download.pytorch.org/whl/cpu
-python -m unittest -v
-python train.py --steps 600 --seed 42
-python evaluate.py
+python -m pip install -r research.txt
+make test
+make demo
 ```
 
-Training writes base.pt and adapter.pt locally. The notebook embeds the source files and overwrites same-named files in its working directory.
+The demo shows all first-pass choices, the risk score, the decision to check again and the final answer. For your own question use two distinct plausible answers. The third option is always insufficient evidence.
 
-## Experiment 01
+```bash
+python demo.py --context "Dara arrived Monday and left Friday." \
+  --question "When did Dara leave?" --a Monday --b Friday
+```
 
-Each synthetic document contains unique entity-value pairs. For A=red and B=blue, A=red is supported, A=blue is contradicted and C=red has missing evidence. The last token predicts one of three verdicts.
+For a local web interface install Gradio and run `python serve.py`. Use the notebook or terminal for the dependency-light demo.
 
-The two-block decoder learns on 1,200 two-fact documents. Rank-4 LoRA then updates 1,344 query and value parameters on 1,500 three-fact documents. Validation and test each contain 250 separate three-fact documents with three claims per document.
+## Reproduce the experiments
 
-| Method | Accuracy | Macro-F1 |
-|---|---:|---:|
-| Base | 33.33% | 0.1667 |
-| Entity presence rule | 66.67% | 0.5556 |
-| LoRA | 66.67% | 0.5732 |
+| Command | Output |
+|---|---|
+| `make scratch` | Scratch training, paired evaluation, structured control and CPU compression |
+| `make pilot` | INT8 feature cache, three-seed adaptation, preference training and routing |
+| `make pilot PRECISION=native` | Same study in CPU FP32 or GPU FP16 |
+| `python transfer.py` | Fixed FP32 heads applied to INT8 representations after both runs |
+| `python sensitivity.py runs/int8-24.pt` | Post-hoc threshold analysis |
+| `make bench` | Live single-question INT8 timings |
+| `python dashboard.py` | Rebuild dashboard from committed pilot reports |
 
-One CPU run with seed 42. See results.txt for confusion matrices, with true labels in rows and predictions in columns, ordered supported, contradicted, missing.
+For full test coverage after downloading the corpus, rerun `make test`. Optional tests skip when their inputs or dependencies are absent. Reports and policies for the two measured runs are under [reports](reports/). New runs write to the ignored runs/ folder. To increase the pilot size use `make pilot N=120`. Keep N divisible by four. This draws another sample from the same articles, so it is unsuitable as an independent replication.
 
-The presence rule accepts every claim about a known entity. LoRA matches its accuracy but gets both the true and false claims right for zero of 250 documents. This exposes a failure to distinguish swapped values. It does not establish which internal mechanism caused the failure.
+## Free GPU extension
 
-Next experiment: compare full fine-tuning against LoRA on matched pairs using validation data. Reserve fresh documents for final evaluation. Natural-language verification and adaptive routing remain future work.
+In a CUDA runtime use the installed GPU PyTorch build, install research.txt and bitsandbytes 0.46.1, then run `make attention`. Qwen.ipynb also exposes this as ATTENTION. This separate experiment tunes rank-8 attention adapters with NF4 weights. Use `python attention_fit.py --precision native --rank 4 --targets qv` for the FP16 alternative. The all target adds MLP projections. Checkpoints resume at epoch boundaries. Start with one epoch and inspect memory before scaling.
+
+The reported CPU experiments adapt the three-token output head. CUDA attention training and NF4 inference are supplied as unmeasured extensions. The pilot uses constrained choices and constructed preferences. It does not measure open-ended generation quality or establish that a model is safe to rely on.
+
+## Data and attribution
+
+The project derives multiple-choice questions from [SQuAD 2.0](https://rajpurkar.github.io/SQuAD-explorer/) by Rajpurkar, Jia and Liang, 2018, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Original text and adapted examples in the dashboard retain that license. [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) is available under Apache 2.0. The repository stores compact learned deltas and probes. See [Methods](METHODS.md) for the revision, data transformations and evaluation limits.

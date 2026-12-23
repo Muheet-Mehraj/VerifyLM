@@ -1,0 +1,346 @@
+{
+  "examples": 24,
+  "adaptive_calls": 16,
+  "p50_ms": 2354.800048828125,
+  "p95_ms": 3010.545166015625,
+  "peak_process_mib": 3237.6328125,
+  "peak_cuda_mib": null,
+  "rows": [
+    {
+      "answer": "soluble components (molecules)",
+      "choice": "A",
+      "second_pass": true,
+      "risk_score": 0.5576,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "soluble components (molecules)",
+        "sft": "soluble components (molecules)",
+        "extra_sft": "soluble components (molecules)",
+        "dpo": "soluble components (molecules)"
+      },
+      "milliseconds": 2921.8
+    },
+    {
+      "answer": "the world's economy",
+      "choice": "A",
+      "second_pass": true,
+      "risk_score": 0.4097,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "the world's economy",
+        "sft": "the world's economy",
+        "extra_sft": "the world's economy",
+        "dpo": "the world's economy"
+      },
+      "milliseconds": 3025.5
+    },
+    {
+      "answer": "MHC class I molecules",
+      "choice": "B",
+      "second_pass": false,
+      "risk_score": 0.0667,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "MHC class I molecules",
+        "sft": "MHC class I molecules",
+        "extra_sft": "MHC class I molecules",
+        "dpo": "MHC class I molecules"
+      },
+      "milliseconds": 1050.7
+    },
+    {
+      "answer": "a co-chair of TAR WGI",
+      "choice": "A",
+      "second_pass": true,
+      "risk_score": 0.7565,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "a co-chair of TAR WGI",
+        "sft": "Insufficient evidence",
+        "extra_sft": "Insufficient evidence",
+        "dpo": "a co-chair of TAR WGI"
+      },
+      "milliseconds": 2319.6
+    },
+    {
+      "answer": "Insufficient evidence",
+      "choice": "C",
+      "second_pass": true,
+      "risk_score": 0.7235,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "immunosuppressive",
+        "sft": "Insufficient evidence",
+        "extra_sft": "Insufficient evidence",
+        "dpo": "Insufficient evidence"
+      },
+      "milliseconds": 2477.0
+    },
+    {
+      "answer": "19",
+      "choice": "A",
+      "second_pass": true,
+      "risk_score": 0.6551,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "19",
+        "sft": "19",
+        "extra_sft": "19",
+        "dpo": "19"
+      },
+      "milliseconds": 3178.7
+    },
+    {
+      "answer": "high",
+      "choice": "B",
+      "second_pass": true,
+      "risk_score": 0.39,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "high",
+        "sft": "high",
+        "extra_sft": "high",
+        "dpo": "high"
+      },
+      "milliseconds": 2714.3
+    },
+    {
+      "answer": "around 1700",
+      "choice": "A",
+      "second_pass": true,
+      "risk_score": 0.5754,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "around 1700",
+        "sft": "around 1700",
+        "extra_sft": "around 1700",
+        "dpo": "around 1700"
+      },
+      "milliseconds": 2784.0
+    },
+    {
+      "answer": "Insufficient evidence",
+      "choice": "C",
+      "second_pass": true,
+      "risk_score": 0.6331,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "Dendritic cells",
+        "sft": "Dendritic cells",
+        "extra_sft": "Dendritic cells",
+        "dpo": "Dendritic cells"
+      },
+      "milliseconds": 2354.8
+    },
+    {
+      "answer": "the convecting mantle",
+      "choice": "A",
+      "second_pass": true,
+      "risk_score": 0.4908,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "the convecting mantle",
+        "sft": "the convecting mantle",
+        "extra_sft": "the convecting mantle",
+        "dpo": "the convecting mantle"
+      },
+      "milliseconds": 2925.8
+    },
+    {
+      "answer": "forces",
+      "choice": "B",
+      "second_pass": true,
+      "risk_score": 0.7039,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "forces",
+        "sft": "Insufficient evidence",
+        "extra_sft": "Insufficient evidence",
+        "dpo": "forces"
+      },
+      "milliseconds": 2534.5
+    },
+    {
+      "answer": "healthcare professionals",
+      "choice": "B",
+      "second_pass": false,
+      "risk_score": 0.1151,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "healthcare professionals",
+        "sft": "specialised education and training",
+        "extra_sft": "healthcare professionals",
+        "dpo": "healthcare professionals"
+      },
+      "milliseconds": 1023.5
+    },
+    {
+      "answer": "lipophilic alkaloid toxins",
+      "choice": "B",
+      "second_pass": false,
+      "risk_score": 0.3131,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "lipophilic alkaloid toxins",
+        "sft": "lipophilic alkaloid toxins",
+        "extra_sft": "lipophilic alkaloid toxins",
+        "dpo": "lipophilic alkaloid toxins"
+      },
+      "milliseconds": 1178.0
+    },
+    {
+      "answer": "Insufficient evidence",
+      "choice": "C",
+      "second_pass": true,
+      "risk_score": 0.7754,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "Insufficient evidence",
+        "sft": "Insufficient evidence",
+        "extra_sft": "Insufficient evidence",
+        "dpo": "Insufficient evidence"
+      },
+      "milliseconds": 2526.1
+    },
+    {
+      "answer": "patients' prescriptions and patient safety issues",
+      "choice": "A",
+      "second_pass": true,
+      "risk_score": 0.5745,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "pharmacy legislation",
+        "sft": "Insufficient evidence",
+        "extra_sft": "Insufficient evidence",
+        "dpo": "pharmacy legislation"
+      },
+      "milliseconds": 2789.5
+    },
+    {
+      "answer": "static friction",
+      "choice": "A",
+      "second_pass": true,
+      "risk_score": 0.5793,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "applied force",
+        "sft": "applied force",
+        "extra_sft": "applied force",
+        "dpo": "applied force"
+      },
+      "milliseconds": 2184.8
+    },
+    {
+      "answer": "The European Court of Justice",
+      "choice": "A",
+      "second_pass": false,
+      "risk_score": 0.3295,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "The European Court of Justice",
+        "sft": "The European Court of Justice",
+        "extra_sft": "The European Court of Justice",
+        "dpo": "The European Court of Justice"
+      },
+      "milliseconds": 1130.5
+    },
+    {
+      "answer": "The principle of cross-cutting relationships",
+      "choice": "A",
+      "second_pass": true,
+      "risk_score": 0.7114,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "younger than the fault",
+        "sft": "The principle of cross-cutting relationships",
+        "extra_sft": "The principle of cross-cutting relationships",
+        "dpo": "younger than the fault"
+      },
+      "milliseconds": 2663.8
+    },
+    {
+      "answer": "likelihood of repeating",
+      "choice": "A",
+      "second_pass": true,
+      "risk_score": 0.5962,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "defiant speech",
+        "sft": "likelihood of repeating",
+        "extra_sft": "defiant speech",
+        "dpo": "defiant speech"
+      },
+      "milliseconds": 2552.9
+    },
+    {
+      "answer": "would do more harm than good",
+      "choice": "A",
+      "second_pass": true,
+      "risk_score": 0.6002,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "would do more harm than good",
+        "sft": "would do more harm than good",
+        "extra_sft": "would do more harm than good",
+        "dpo": "would do more harm than good"
+      },
+      "milliseconds": 2305.1
+    },
+    {
+      "answer": "taking on debt",
+      "choice": "B",
+      "second_pass": false,
+      "risk_score": -0.1371,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "taking on debt",
+        "sft": "taking on debt",
+        "extra_sft": "taking on debt",
+        "dpo": "taking on debt"
+      },
+      "milliseconds": 947.2
+    },
+    {
+      "answer": "the American Medical Association (AMA)",
+      "choice": "B",
+      "second_pass": false,
+      "risk_score": 0.3207,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "the American Medical Association (AMA)",
+        "sft": "the American Medical Association (AMA)",
+        "extra_sft": "the American Medical Association (AMA)",
+        "dpo": "the American Medical Association (AMA)"
+      },
+      "milliseconds": 1029.0
+    },
+    {
+      "answer": "the machine gun",
+      "choice": "B",
+      "second_pass": false,
+      "risk_score": -0.0051,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "the machine gun",
+        "sft": "the machine gun",
+        "extra_sft": "the machine gun",
+        "dpo": "the machine gun"
+      },
+      "milliseconds": 1009.9
+    },
+    {
+      "answer": "In some rural areas in the United Kingdom",
+      "choice": "A",
+      "second_pass": false,
+      "risk_score": 0.3125,
+      "threshold": 0.3618,
+      "first_pass": {
+        "base": "In some rural areas in the United Kingdom",
+        "sft": "In some rural areas in the United Kingdom",
+        "extra_sft": "In some rural areas in the United Kingdom",
+        "dpo": "In some rural areas in the United Kingdom"
+      },
+      "milliseconds": 1041.4
+    }
+  ]
+}

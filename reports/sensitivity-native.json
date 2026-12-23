@@ -1,0 +1,107 @@
+[
+  {
+    "seed": 7,
+    "original_threshold": 0.3617934584617615,
+    "original_calls": 16,
+    "crossfit_threshold": 0.46638160943984985,
+    "crossfit_calls": 14,
+    "crossfit": {
+      "acc": 0.75,
+      "macro_f1": 0.7212121486663818,
+      "ece": 0.12639351189136505,
+      "brier": 0.4203192889690399,
+      "coverage": 0.875,
+      "answered_accuracy": 0.7142857313156128,
+      "confusion": [
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          1,
+          6,
+          0
+        ],
+        [
+          3,
+          2,
+          3
+        ]
+      ]
+    },
+    "always_fixes": 2,
+    "always_breaks": 1,
+    "both_wrong": 5
+  },
+  {
+    "seed": 19,
+    "original_threshold": 0.3617934584617615,
+    "original_calls": 16,
+    "crossfit_threshold": 0.46638160943984985,
+    "crossfit_calls": 14,
+    "crossfit": {
+      "acc": 0.75,
+      "macro_f1": 0.7212121486663818,
+      "ece": 0.12795822322368622,
+      "brier": 0.42008206248283386,
+      "coverage": 0.875,
+      "answered_accuracy": 0.7142857313156128,
+      "confusion": [
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          1,
+          6,
+          0
+        ],
+        [
+          3,
+          2,
+          3
+        ]
+      ]
+    },
+    "always_fixes": 2,
+    "always_breaks": 1,
+    "both_wrong": 5
+  },
+  {
+    "seed": 42,
+    "original_threshold": 0.3617934584617615,
+    "original_calls": 16,
+    "crossfit_threshold": 0.46638160943984985,
+    "crossfit_calls": 14,
+    "crossfit": {
+      "acc": 0.75,
+      "macro_f1": 0.7212121486663818,
+      "ece": 0.1285143941640854,
+      "brier": 0.4175616204738617,
+      "coverage": 0.875,
+      "answered_accuracy": 0.7142857313156128,
+      "confusion": [
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          1,
+          6,
+          0
+        ],
+        [
+          3,
+          2,
+          3
+        ]
+      ]
+    },
+    "always_fixes": 2,
+    "always_breaks": 1,
+    "both_wrong": 5
+  }
+]
